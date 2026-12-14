@@ -1,0 +1,23 @@
+name: supplied_video_analysis
+title: Supplied Video Analysis
+description: Analyze a video the user supplies, checking its audio track first, before giving advice based on what it shows and says.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:ef2c067c-0ac3-420e-8635-4e08c40624f0
+  - message:assistant-msg-0adecc05-6e48-4840-b99f-c765cb261006
+  - message:8cbde92e-12bc-41e8-8c45-e66d503324d2
+  - message:assistant-msg-ec14a3fe-d40c-4b88-bdaf-cd20d5a756ef
+  - message:c150e1c7-01a7-44e7-9055-69bef21cc11e
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window, every analysis of a user supplied video checks the file audio streams before describing its audio, no advice rests on a claim that a video has no audio without that check, and any earlier claim the audio overturns is corrected openly.
+    window_days: 14
+  needs_review: false
+  rationale: 'On 2026-11-06 the user shared a real ZuttoDiamond sales video and asked for sales advice (message:ef2c067c-0ac3-420e-8635-4e08c40624f0). The assistant answered from the pictures alone and claimed the footage had no audio (message:assistant-msg-0adecc05-6e48-4840-b99f-c765cb261006). The user challenged that claim (message:8cbde92e-12bc-41e8-8c45-e66d503324d2), and the assistant admitted it had only viewed frame images while the file itself carried an audio track, transcribed fragments, and corrected one advice point that the audio overturned (message:assistant-msg-ec14a3fe-d40c-4b88-bdaf-cd20d5a756ef). This repeats the proxy verification failure from 2026-10-26, when checks were done on the narration source instead of the final file (message:c150e1c7-01a7-44e7-9055-69bef21cc11e). No existing skill covers analyzing a supplied video: skill search returned only production, narration and translation skills, and short_form_video_production covers producing and verifying rendered output and stays inside its measurement window until 2026-11-10, so the fix is a new distinct skill rather than an edit to it. The deterministic repeated handoff suppression candidates were rejected again because every objective shows zero recurring, validation and replay failures. The X and TimeTree connector gaps were checked and not proposed: connector search found no X or TimeTree connector, and no verified setup exists yet to document.'
+  review_after: 2026-11-20T23:38:10.131966+00:00
+  reviewed_at: 2026-11-06T23:38:10.131966+00:00
+  run_id: sirun_f4a73b5613cf4bb4a1dce9ab78251ccb

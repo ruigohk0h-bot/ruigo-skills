@@ -1,0 +1,23 @@
+name: short_form_video_production
+title: Short-Form Video Production
+description: Produce a short narrated video with timed subtitles and verify the final file before delivery or publishing.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:bc6bad1d-5bd0-403d-88a0-4ba6aa54632b
+  - message:7897b87d-0596-4f9b-9853-e83c867a3ea5
+  - message:034f9291-aedc-46b1-8bf0-6ca1182364d8
+  - message:c150e1c7-01a7-44e7-9055-69bef21cc11e
+  - message:f6f053c7-d51d-4852-9f38-19e5a2d91f4e
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window, short video work shows no repeat cycle in which a fix is claimed and the user then reports the same final file audio or subtitle defect, and first previews pass final file audio and subtitle checks without a re-render for the same defect.
+    window_days: 14
+  needs_review: false
+  rationale: 'On 2026-10-26 the same reel defects were reported, claimed fixed, and reported again. The user reported looping audio and caption mismatch (message:bc6bad1d-5bd0-403d-88a0-4ba6aa54632b), then looping video and audio again (message:7897b87d-0596-4f9b-9853-e83c867a3ea5), then still looping audio (message:034f9291-aedc-46b1-8bf0-6ca1182364d8). The decisive split came when the user said the standalone audio was acceptable but the video did not contain it (message:c150e1c7-01a7-44e7-9055-69bef21cc11e), showing verification had been done on the narration source rather than the final rendered file, and a broken file report (message:f6f053c7-d51d-4852-9f38-19e5a2d91f4e) matched the header placement problem. The skill fixes the mechanism directly: explicit audio stream mapping, faststart header placement, subtitle timing from transcribed speech, final file only verification, and a new unique filename for every revised preview. No existing skill covers this render and final file verification method, since social_publishing covers approval and publication and spoken_audio covers standalone narration, so this is a new managed skill rather than a duplicate. The deterministic repeated handoff suppression candidates were rejected because they show idle objectives re-deriving the same result with zero recurring, validation, or replay failures, not a skill failure, and the single failed cron run was a user declined approval for insta-reel3-20261026-1900.'
+  review_after: 2026-11-10T00:00:16.590882+00:00
+  reviewed_at: 2026-10-27T00:00:16.590882+00:00
+  run_id: sirun_6013fa8ca30643feaa52ebe9055ba1bd

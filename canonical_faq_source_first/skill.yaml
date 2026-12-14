@@ -1,0 +1,24 @@
+name: canonical_faq_source_first
+title: Canonical FAQ Source First
+description: Build customer-facing FAQ answers and auto-reply rules from the business's own canonical source first, so no customer answer is invented from memory.
+category: Business
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:8a1f252f
+  - message:e35c0419
+  - message:assistant-msg-3bae7d9a
+  - message:assistant-msg-f9271846
+  - message:assistant-msg-183a8773
+  - message:assistant-msg-a224d1e5
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window, every customer-facing FAQ or auto-reply rule set built is traced rule by rule to a canonical source the business itself publishes, no deployed rule rests on an invented answer, and any draft that differs from the source is shown to the user as a discrepancy list before deployment.
+    window_days: 14
+  needs_review: false
+  rationale: The ZUTTO Diamond LINE auto-reply was first built with only 4 self-made FAQ rules. The user had to point out that the official LP already publishes an FAQ (message:8a1f252f, message:e35c0419), and the assistant then admitted 4 discrepancies against the LP across roughly 25 questions, covering how much hair is needed, when the production period starts, whether materials are free and how bone is handled (message:assistant-msg-3bae7d9a). Those are customer-facing facts where an invented answer misleads customers. Rebuilding the rules from the LP produced 18 verified rules with complaint-type requests routed to an approval queue (message:assistant-msg-f9271846) and that version deployed and passed live checks (message:assistant-msg-183a8773, message:assistant-msg-a224d1e5). Skill search found no existing skill covering source-first FAQ or auto-reply construction, so this is a new distinct skill rather than an edit. Other candidates were rejected on the evidence. The raffle login and PAY ID failures sit inside raffle_application_preflight, which is still in its measurement window until 2026-12-09. The Threads 500 character failure is already covered generically by the base social_publishing rule to check caption length against connector limits. The gBizID false negative and the factual corrections on launch dates and Google billing were single incidents corrected and recorded in memory in the same session. The two failed cron runs for mailbox-daily-sync and daily-hub-sync were single occurrences that were manually completed with no root cause in the packet. The four social_publishing amendments marked needs_review were read against the new base at revision 3c4a879ad805feec220bf505daaaec005244f56e58b9924e02928f6676621d1f and their corrections are still absent from the base, but their full inventory revisions were not recoverable from the chunked packet in this seat, so no renewal is proposed rather than guessing a revision. Learned skills count 8, below the 10 skill consolidation threshold.
+  review_after: 2026-12-03T23:34:19.377653+00:00
+  reviewed_at: 2026-11-19T23:34:19.377653+00:00
+  run_id: sirun_48c8bf77a0ce414b8cfc6899e62f88d7

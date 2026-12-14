@@ -1,0 +1,19 @@
+name: browser_account_identity_check
+title: Browser Account Identity Check
+description: Verify the logged-in account identity before any browser action, so no post, click or confirmation ever runs under the wrong or a forbidden account.
+category: Privacy
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-01a25d3b-4f50-7e04-bf4e-6b92a28a50d8
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window, every browser action that posts, clicks a confirmation or touches an account runs only after the on-screen identity was read and matched to the intended account, and no action runs under a forbidden or unexpected account.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-12-10 at 08:55 the browser used a saved Instagram login for an old account scheduled for full deletion on 2026-12-26, and the assistant pressed Keep Account on the deletion request screen, which may have cancelled the deletion. Memory already records that the old account must never be logged into again, yet no pre-action check stopped the press. Skill search found no existing skill covering a browser login identity check, and social_post_publish_guards verifies scheduled browser work but never requires reading the logged-in identity or stopping on a forbidden account. A pre-action identity read is the mechanism that would have stopped this press.
+  review_after: 2026-12-24T23:34:20.041717+00:00
+  reviewed_at: 2026-12-10T23:34:20.041717+00:00
+  run_id: sirun_49f845cd55b940df9ab4bfd3dc7e278c

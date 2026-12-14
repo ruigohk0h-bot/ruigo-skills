@@ -1,0 +1,23 @@
+name: shared_quota_polling_guard
+title: Shared Quota Polling Guard
+description: Design frequent polling and queue watches so they cannot exhaust a shared metered backend quota and take down production services on the same account.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-99c4d854
+  - assistant-msg-77763a25
+  - assistant-msg-d4265405
+  - e320d380-5945-4ec5-940a-c25cb0c7b43d
+  - cbc45b8e-2ec4-42f9-baff-7251d3ef5c44
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window, no polling or queue watch exhausts a shared backend quota or causes a production endpoint outage, no watch wakes on an unchanged queue at its base interval, no diagnostic send reaches a real production group, and no report conflates a monthly push limit with a daily list limit.
+    window_days: 14
+  needs_review: false
+  rationale: The KV list outage recurred after this skill was published. Per the handoff, on 2026-11-23 evening the queue stuck on the LINE monthly limit, the monitor woke every minute reading queue and log via list calls and used about 950 calls that evening for a total of 1038 of 1000, taking the production ZUTTO queue and log endpoints to 500 again, with another recurrence reported overnight, and this chunk shows 18 failed zutto-line-queue-watch cron runs such as e320d380-5945-4ec5-940a-c25cb0c7b43d. The existing skill bans list based polling for new pollers and requires a circuit breaker, but it has no rule for a watch whose queue is unchanged, no handled record check before pickup replies, no ban on diagnostic sends to real groups, and no rule separating the monthly LINE push limit from the daily Cloudflare KV list limit in reports, which the user confused. This update adds exactly those four rules and keeps the rest unchanged.
+  review_after: 2026-12-07T23:47:23.761751+00:00
+  reviewed_at: 2026-11-23T23:47:23.761751+00:00
+  run_id: sirun_5818c318ccee476fb5d03fd88ed48ff7

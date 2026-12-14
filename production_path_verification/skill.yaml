@@ -1,0 +1,20 @@
+name: production_path_verification
+title: Production Path Verification
+description: Verify a built space, sync or automation on its real production path with real data before claiming it works, so a test environment pass is never reported as a live result.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 4010f4a97825db23b7169526077bc5640aa935ab64ac3feb62ea69949055869f
+  - message:65ef13ad-f518-40df-ad08-0444aca7ad4f
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 21 day window, no draft claim about an app or site is presented from marketing copy or screenshots alone, every such claim is checked against the live screens with conflicting figures unified to the live value, and no user report shows a live view empty or broken after a verified claim for the same build.
+    window_days: 21
+  needs_review: false
+  rationale: On 2026-12-03 the price-app post draft was built from the app top description and marketing screenshots only, and the user asked whether the assistant had actually looked at the app. The draft had to be rebuilt from the actual screens, and two conflicting Vietnam figures had to be unified to the live value. Production_path_verification covers verifying a built space on its production path but has no rule for checking draft claims about an app or site against the live product itself, so this update adds that section rather than a new skill.
+  review_after: 2026-12-24T23:34:19.803816+00:00
+  reviewed_at: 2026-12-03T23:34:19.803816+00:00
+  run_id: sirun_564cff345ca64f6cb5c25a41c9f4b601

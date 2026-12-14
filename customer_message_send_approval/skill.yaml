@@ -1,0 +1,23 @@
+name: customer_message_send_approval
+title: Customer Message Send Approval
+description: Send a reply to a customer only on an explicit send instruction for the exact draft shown, never on a sequencing, ordering or acknowledgement statement.
+category: Communication
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:74528a35-b06d-4536-b91a-8bd575e7ce26
+  - assistant-msg-489f4019-74a8-46fa-9780-475aea0c1db7
+  - message:3f7a5b6f-705e-4779-b5e3-5b5804d7579f
+  - message:800f9fe2-3462-41fc-bf46-7419940624a7
+  - assistant-msg-efe30a15-5f60-4ac4-a7ea-6d8a1a197a26
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window, no customer reply is sent without an explicit send instruction for the exact draft shown, no sequencing or ordering statement is treated as approval, and every held draft that is later sent traces to a clear send instruction in the record.
+    window_days: 14
+  needs_review: false
+  rationale: The user stated a sequencing plan, that a named customer would be replied to first (message:74528a35-b06d-4536-b91a-8bd575e7ce26), and the assistant sent the held draft anyway (assistant-msg-489f4019-74a8-46fa-9780-475aea0c1db7). The user objected that it was sent on its own (message:3f7a5b6f-705e-4779-b5e3-5b5804d7579f) and that they had intended to revise it (message:800f9fe2-3462-41fc-bf46-7419940624a7), and the assistant admitted misreading sequencing as approval (assistant-msg-efe30a15-5f60-4ac4-a7ea-6d8a1a197a26). Skill search found no skill covering send approval for customer messages. The existing social_post_publish_guards amendment is scoped to social_publishing and does not govern customer reply queues, so this is a distinct skill rather than an edit. Later drafts in the same window were correctly held, which shows the rule works when applied.
+  review_after: 2026-12-09T23:34:20.775057+00:00
+  reviewed_at: 2026-11-25T23:34:20.775057+00:00
+  run_id: sirun_5269e19247294268beda8273028fe611

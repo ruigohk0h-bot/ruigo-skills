@@ -1,0 +1,25 @@
+name: questioned_scheduled_post_guard
+title: Questioned Scheduled Posts
+description: Close or confirm a scheduled social post promptly when the user questions its need, so a questioned booking never drifts to its slot.
+category: Business
+include_in_prompt: false
+amends:
+  skill: social_publishing
+  reviewed_revision: 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7
+skill_improvement:
+  managed: true
+  status: retired
+  evidence_handles:
+  - 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7
+  - /home/hatch/workspace/custom-skills/social_post_publish_guards/SKILL.md
+  - /home/hatch/workspace/custom-skills/questioned_scheduled_post_guard/SKILL.md
+  - /opt/muse/skills/social-publishing/SKILL.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window, every questioned scheduled booking is closed with an explicit keep or cancel before its slot and no cancellation arrives after its run has started, enforced by social_post_publish_guards alone with no regression from retiring the duplicate.
+    window_days: 14
+  needs_review: false
+  rationale: The merged guards file contains the full questioned-booking close and stop-a-started-run rules from this amendment, while the base still lacks them. Retiring this duplicate completes the consolidation and clears the stale needs_review state against base 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7.
+  review_after: 2026-12-22T00:06:42.083413+00:00
+  reviewed_at: 2026-12-08T00:06:42.083413+00:00
+  run_id: sirun_da170c8edd044892af2b32ea8e38c1e1

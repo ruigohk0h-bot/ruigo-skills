@@ -1,0 +1,29 @@
+name: social_post_publish_guards
+title: Social Post Publish Guards
+description: Publish, schedule, correct and preview social posts only on explicit approval for the exact version shown, with questioned bookings closed, content rechecked against real sources, revised previews sent under new filenames, and scheduled browser work verified in the live browser.
+category: Business
+include_in_prompt: false
+amends:
+  skill: social_publishing
+  reviewed_revision: 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-01a2541a
+  - message:assistant-msg-f1d9b10f-6974-eced-1d9b-0528f15e1074
+  - assistant-msg-9ef3026f-5d1c-4a19-6554-3e2135402085
+  - assistant-msg-01a2546e
+  - assistant-msg-c0ff58a7
+  - message:c0e862fb-fb1d-4fbb-9cc0-1d3a5b5d690f
+  - assistant-msg-01a254c8
+  - assistant-msg-01a254c9
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window, no patrol like, follow, comment or reply executes against a name on the latest exclusion list, no patrol reply goes to a reply inside another person thread, and no patrol comment invents the user intent to attend, buy or confirm anything from a post concrete details.
+    window_days: 14
+  needs_review: false
+  rationale: 'On 2026-12-08 the Threads patrol exclusion check failed in new variants in the same day: the 14:56 round liked replies from three excluded names, perorin06, milabo3d and bell_sns01, because the two stage browser collection then parent verification was not applied; the 18:22 round commented on excluded c_hibiki because full verification before execution was omitted; the 15:55 round picked replies inside other people threads because standalone posts only was not stated; and the 19:28 round needed reflections on list excluded candidates. Each fix addressed only the last variant, so the control stayed reactive while the exclusion list grew from 1010 to 1220. The same day a patrol comment turned a 12/20 fragrance workshop post with two seats left into the user checking his schedule, and the user replied that he was not going and had not authorised that statement, repeating the 12/07 hometown fabrication. I read the current social_post_publish_guards file at revision b2ac24c96eb20dec9cc30ea2a9a1d26e5c6fcc9ba3c21080c6114c894415add4: it covers short human comments and skipping posts the user already replied to, but it contains no exclusion list check and no ban on inventing intent from post details. Adding a parent side verification gate before any browser action addresses the shared mechanism behind both failures. Other candidates were checked and not proposed: the narrow email search, the Search Console trace absence, the wrong migration link and account, and the Starlight scene correction were single incidents already corrected in the session, and the Threads fresh approval per post rule is already recorded in standing rules.'
+  review_after: 2026-12-22T23:34:19.956677+00:00
+  reviewed_at: 2026-12-08T23:34:19.956677+00:00
+  run_id: sirun_220d081c88294c3b8305ec0d4fc8ec3c

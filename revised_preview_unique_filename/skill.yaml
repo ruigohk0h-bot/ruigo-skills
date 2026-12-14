@@ -1,0 +1,25 @@
+name: revised_preview_unique_filename
+title: Revised Preview Delivery
+description: Send every revised preview of social post media under a new unique filename so the user reviews the corrected version, not a cached earlier one.
+category: Business
+include_in_prompt: false
+amends:
+  skill: social_publishing
+  reviewed_revision: 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7
+skill_improvement:
+  managed: true
+  status: retired
+  evidence_handles:
+  - 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7
+  - /home/hatch/workspace/custom-skills/social_post_publish_guards/SKILL.md
+  - /home/hatch/workspace/custom-skills/revised_preview_unique_filename/SKILL.md
+  - /opt/muse/skills/social-publishing/SKILL.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window, every revised preview uses a new unique filename and no unchanged-preview report is traced to a cached same-name file, enforced by social_post_publish_guards alone with no regression from retiring the duplicate.
+    window_days: 14
+  needs_review: false
+  rationale: The merged guards file contains the unique-filename, cached-version and confirm-change rules from this amendment, while the base still lacks them. Retiring this duplicate completes the consolidation and clears the stale needs_review state against base 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7.
+  review_after: 2026-12-22T00:06:42.083413+00:00
+  reviewed_at: 2026-12-08T00:06:42.083413+00:00
+  run_id: sirun_da170c8edd044892af2b32ea8e38c1e1

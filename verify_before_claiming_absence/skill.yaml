@@ -1,0 +1,26 @@
+name: verify_before_claiming_absence
+title: Verify Before Claiming an Absence
+description: Check a live source before saying a feature, app, integration or capability does not exist or cannot be done, and recheck at once when the user supplies contradicting evidence.
+category: Work and knowledge
+include_in_prompt: false
+amends:
+  skill: self_awareness
+  reviewed_revision: 593101b2ba7bd8ccd72d41e6453dab8dc453be9c8cef094ba1993dc652a5bb36
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-753afd90
+  - 564ea46c
+  - assistant-msg-0233a85d
+  - assistant-msg-c636d13b
+  - 00a4dd46
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window, no capability absence claim is made without a cited live source check, and no absence claim is repeated after the user supplies contradicting evidence without a fresh check.
+    window_days: 14
+  needs_review: false
+  rationale: 'On 2026-12-02 the agent asserted there was no Muse app on Apple Watch (assistant-msg-753afd90) even though the correction had already happened that day, the user shared the lovyan03 video proving the app exists (564ea46c), the agent admitted the claim was wrong (assistant-msg-0233a85d), and re-research confirmed Watch support since 2026-11-09 (assistant-msg-c636d13b). The same day the agent first said Threads likes and follows were impossible, then completed 13 follows, 19 likes and 8 comments through the browser (00a4dd46). Two absence claims disproved by a live check in one day show the failure is the assertion pattern, not one stale fact. I read the system self-awareness skill (revision 593101b2ba7bd8ccd72d41e6453dab8dc453be9c8cef094ba1993dc652a5bb36): it grounds answers in local files and warns against cached assumptions, but gives no rule for external capability claims, so this amendment adds the live check and the immediate recheck on contradiction.'
+  review_after: 2026-12-17T00:02:30.668423+00:00
+  reviewed_at: 2026-12-03T00:02:30.668423+00:00
+  run_id: sirun_ed206398545c48e595dc5317faf10038
